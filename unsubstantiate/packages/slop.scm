@@ -1,4 +1,4 @@
-(define-module (unsubstantiate packages opencode)
+(define-module (unsubstantiate packages slop)
   #:use-module (guix packages)
   #:use-module (guix download)
   #:use-module (guix gexp)
