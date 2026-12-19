@@ -1,15 +1,6 @@
 #+TITLE: unsubstantiate: a personal Guix channel
 #+AUTHOR: 0xhenrique
 
-* Packages
-
-| Package            | Module                               | Notes                                                  |
-|--------------------+--------------------------------------+--------------------------------------------------------|
-| =hydra-launcher=   | =(unsubstantiate packages games)=    | Repackaged AppImage, x86_64-linux only.                |
-| =nvitop=           | =(unsubstantiate packages nvidia)=   | NVIDIA GPU monitor.                                    |
-| =opencode=         | =(unsubstantiate packages opencode)= | AI coding agent (TUI). Repackaged upstream Bun binary. |
-| =opencode-desktop= | =(unsubstantiate packages opencode)= | Electron client from the upstream =.deb=.              |
-
 * Using it
 
 As a channel next to =guix= and =nonguix= in =channels.scm=:
@@ -17,12 +8,12 @@ As a channel next to =guix= and =nonguix= in =channels.scm=:
 #+begin_src scheme
 (channel
  (name 'unsubstantiate)
- (url "file:///home/0xhenrique/workspace/0xhenrique/guix")
+ (url "https://github.com/0xhenrique/unsubstantiate")
  (branch "master"))
 #+end_src
 
 Without a channel:
 
 #+begin_src sh
-guix build -L ~/workspace/0xhenrique/guix hydra-launcher
+guix build -L ~/workspace/0xhenrique/unsubstantiate hydra-launcher
 #+end_src
