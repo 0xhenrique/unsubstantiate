@@ -34,6 +34,13 @@
       #:configure-flags #~(list "CFLAGS=-g -O2 -fpermissive")
       #:phases
       #~(modify-phases %standard-phases
+          (add-after 'unpack 'fix-missing-system-menus
+            (lambda _
+              ;; Do not crash when /etc/xdg/menus does not exist.
+              (substitute* "bin/fvwm-menu-desktop.in"
+                (("^    if not found_menus == 0:" all)
+                 (string-append "    menudict.setdefault('/etc/xdg/menus', set())\n"
+                                all)))))
           (add-after 'install 'install-xsession
             (lambda _
               (let ((xsessions (string-append #$output "/share/xsessions")))
